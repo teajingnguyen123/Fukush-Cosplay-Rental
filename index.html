@@ -12,7 +12,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
     --ink: #000;
@@ -28,7 +28,7 @@
   * { box-sizing: border-box; }
   html, body { margin: 0; background: var(--ink); color: var(--text); }
   body {
-    font-family: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-family: "Noto Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
     min-height: 100vh;
     -webkit-font-smoothing: antialiased;
   }
@@ -44,8 +44,9 @@
 
   /* Header */
   .masthead { text-align: center; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+  .masthead .logo { width: min(460px, 90%); height: auto; display: block; margin: 0 auto; }
   .masthead .kanji { font-size: clamp(2.4rem, 7vw, 3.6rem); font-weight: 800; margin: 0; line-height: 1; }
-  .masthead .name { font-family: "Oswald", sans-serif; font-weight: 700; font-size: clamp(1.5rem, 4.2vw, 2.1rem); letter-spacing: .08em; text-transform: uppercase; margin: 6px 0 0; color: var(--peach); }
+  .masthead .name { font-family: "Noto Sans", sans-serif; font-weight: 700; font-size: clamp(1.5rem, 4.2vw, 2.1rem); letter-spacing: .08em; text-transform: uppercase; margin: 6px 0 0; color: var(--peach); }
 
   .cover {
     position: relative; height: clamp(320px, 55vh, 480px); border-radius: 6px; overflow: hidden;
@@ -65,7 +66,7 @@
     color: #000; font-weight: 700; font-size: .75rem; border-radius: 999px;
   }
   .cover-title {
-    font-family: "Oswald", sans-serif; font-weight: 700; text-transform: uppercase;
+    font-family: "Noto Sans", sans-serif; font-weight: 700; text-transform: uppercase;
     font-size: clamp(2.6rem, 9vw, 4.4rem); line-height: 1; margin: 0; letter-spacing: .04em;
   }
   .cover-sub { margin: 8px 0 16px; color: #e6e6e6; font-size: .95rem; }
@@ -83,14 +84,14 @@
     transform: scale(1.04); transition: transform 6s ease;
   }
   .slide.active .bg { transform: scale(1); }
-  .slide .bg.none { display: grid; place-items: center; font-family: "Oswald", sans-serif; font-size: 12rem; color: rgba(255,79,163,.35); }
+  .slide .bg.none { display: grid; place-items: center; font-family: "Noto Sans", sans-serif; font-size: 12rem; color: rgba(255,79,163,.35); }
   .slide-text { position: absolute; left: 0; right: 0; bottom: 44px; padding: 0 26px; z-index: 1; }
   .slide-text .tag {
     display: inline-block; margin: 0 0 10px; padding: 4px 10px; background: var(--pink);
     color: #000; font-weight: 700; font-size: .75rem; border-radius: 999px;
   }
   .slide-text .name {
-    font-family: "Oswald", sans-serif; font-weight: 700; text-transform: uppercase;
+    font-family: "Noto Sans", sans-serif; font-weight: 700; text-transform: uppercase;
     font-size: clamp(2.2rem, 8vw, 3.8rem); line-height: 1; margin: 0; letter-spacing: .04em;
   }
   .slide-text .sub { margin: 8px 0 14px; color: #e6e6e6; font-size: .95rem; }
@@ -162,8 +163,8 @@
     aspect-ratio: 2 / 3; overflow: hidden; background: #141414; border-radius: 4px;
   }
   .card img, .card .ph { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .card .ph { display: grid; place-items: center; font-family: "Oswald", sans-serif; font-weight: 700; font-size: 4rem; color: var(--pink); }
-  .card .title { font-family: "Oswald", sans-serif; font-weight: 700; font-size: 1.45rem; letter-spacing: .05em; text-transform: uppercase; margin: 12px 0 0; line-height: 1.1; }
+  .card .ph { display: grid; place-items: center; font-family: "Noto Sans", sans-serif; font-weight: 700; font-size: 4rem; color: var(--pink); }
+  .card .title { font-family: "Noto Sans", sans-serif; font-weight: 700; font-size: 1.45rem; letter-spacing: .05em; text-transform: uppercase; margin: 12px 0 0; line-height: 1.1; }
   .card .sub { color: var(--muted); font-size: .88rem; margin: 4px 0 0; }
   .card:hover .frame img { transform: scale(1.03); }
   .card .frame img { transition: transform .35s ease; }
@@ -178,7 +179,7 @@
   .detail .hero { text-align: center; }
   .detail .hero .kanji { font-size: 1.7rem; font-weight: 800; color: var(--orange); margin: 0; }
   .detail .hero h2 {
-    font-family: "Oswald", sans-serif; font-weight: 700; text-transform: uppercase;
+    font-family: "Noto Sans", sans-serif; font-weight: 700; text-transform: uppercase;
     font-size: clamp(3rem, 12vw, 5.5rem); line-height: 1; margin: 4px 0 0; letter-spacing: .04em;
   }
   .photos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 26px auto 0; max-width: 720px; }
@@ -223,8 +224,18 @@
   <a class="skip" href="#listView">Đi tới danh sách nhân vật</a>
   <div id="listView">
     <header class="masthead">
-      <p class="kanji" aria-hidden="true">福翔</p>
-      <h1 class="name">FUKUSHŌ COSPLAY RENTAL</h1>
+      <svg class="logo" viewBox="0 0 600 260" role="img" aria-label="Fukushō Cosplay Rental">
+        <defs>
+          <linearGradient id="lg" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#ff4fa3"/>
+            <stop offset="1" stop-color="#ffb347"/>
+          </linearGradient>
+        </defs>
+        <text x="300" y="110" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="96" font-weight="700" fill="url(#lg)">福翔</text>
+        <text x="300" y="168" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="30" font-weight="700" fill="#ff9a62">Fukushō Cosplay Rental</text>
+        <line x1="190" y1="200" x2="410" y2="200" stroke="url(#lg)" stroke-width="3"/>
+        <text x="300" y="232" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="16" font-weight="600" fill="#cfcfcf" letter-spacing="4">CHO THUÊ · COSPLAY</text>
+      </svg>
       <p class="intro">Shop cung cấp cho thuê đồ cosplay và dịch vụ Make Up Cosplay / Tiệc / Đồ án Thời trang</p>
     </header>
 
