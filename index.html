@@ -168,9 +168,6 @@
   .info .line.orange { color: var(--orange); }
 
   .stock { margin-top: 18px; text-align: center; font-size: .9rem; }
-  .stock.in { color: #6fe3a5; }
-  .stock.low { color: var(--orange); }
-  .stock.out { color: #ff6b6b; }
   .desc { text-align: center; color: #cfcfcf; margin: 16px auto 0; max-width: 520px; }
 
   footer { text-align: center; color: var(--muted); font-size: .8rem; margin-top: 36px; }
@@ -223,10 +220,46 @@
 
 <script>
   // ====== DỮ LIỆU: chỉnh sửa ở đây ======
-  // images: danh sách tên ảnh (đặt ảnh cùng thư mục với file HTML), để [] nếu chưa có ảnh
-  // lines: các dòng giá. color: "pink" | "peach" | "orange"
+  // images: tên ảnh (đặt ảnh cùng thư mục với index.html), để [] nếu chưa có
+  // lines: các dòng thông tin. color: "pink" | "peach" | "orange"
   // stock: số bộ còn lại (0 = hết hàng)
   const CHARACTERS = [
+    {
+      id: "makima",
+      name: "MAKIMA",
+      jp: "福翔",
+      origin: "Chainsaw Man",
+      description: "",
+      images: ["makima-1.jpg", "makima-2.jpg"],
+      stock: 3,
+      lines: [
+        { text: "SIZE: M-L", color: "pink" },
+        { text: "TEST : 150K/1 DAY", color: "peach" },
+        { text: "BRAND: FUKUSHŌ", color: "peach" },
+        { text: "FESTIVAL/ SHOOTING : 300K/1 DAY", color: "orange" },
+        { text: "+ GIÀY : 50K ( Size 38 -> 42 )", color: "orange" },
+        { text: "+ Vũ khí :", color: "orange" },
+        { text: "PHÍ GIẶT DƯỠNG : +50K", color: "orange" }
+      ]
+    },
+    {
+      id: "quanxi",
+      name: "QUANXI",
+      jp: "福翔",
+      origin: "",
+      description: "",
+      images: ["quanxi-1.jpg", "quanxi-2.jpg"],
+      stock: 3,
+      lines: [
+        { text: "SIZE: M-L", color: "pink" },
+        { text: "TEST : 150K/1 DAY", color: "peach" },
+        { text: "BRAND: FUKUSHŌ", color: "peach" },
+        { text: "FESTIVAL/ SHOOTING : 300K/1 DAY", color: "orange" },
+        { text: "+ GIÀY : 50K ( Size 38 -> 42 )", color: "orange" },
+        { text: "+ Vũ khí :", color: "orange" },
+        { text: "PHÍ GIẶT DƯỠNG : +50K", color: "orange" }
+      ]
+    },
     {
       id: "varesa",
       name: "VARESA",
@@ -242,20 +275,6 @@
         { text: "FESTIVAL/ SHOOTING : 350K /1 DAY", color: "peach" },
         { text: "+ GIÀY : 70K ( Size 38 -> 40 )", color: "orange" },
         { text: "PHÍ GIẶT DƯỠNG : +50K", color: "orange" }
-      ]
-    },
-    {
-      id: "makima",
-      name: "MAKIMA",
-      jp: "福翔",
-      origin: "Chainsaw Man",
-      description: "",
-      images: ["makima-1.jpg", "makima-2.jpg"],
-      stock: 3,
-      lines: [
-        { text: "SIZE: M - L", color: "pink" },
-        { text: "TEST : 150K /1 DAY", color: "peach" },
-        { text: "FESTIVAL/ SHOOTING : 300K /1 DAY", color: "orange" }
       ]
     }
   ];
