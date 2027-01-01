@@ -216,6 +216,28 @@
     .photos { gap: 10px; }
   }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+  /* Màu chuyển động thống nhất: dải hồng → cam trôi chậm như làn sóng */
+  @keyframes flow { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+  .grad-flow, .name, .card h3, .detail .hero h2, .slide-text .name, .cover-title, .btn, .cta-btn, .cover-btn {
+    background-image: linear-gradient(100deg, #ff4fa3 0%, #ffb347 25%, #ff4fa3 50%, #ffb347 75%, #ff4fa3 100%);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: flow 8s linear infinite;
+  }
+  .btn, .cta-btn, .cover-btn {
+    -webkit-background-clip: border-box; background-clip: border-box;
+    color: #000;
+  }
+  @media (prefers-reduced-motion: reduce) { .grad-flow, .name, .card h3, .detail .hero h2, .slide-text .name, .cover-title { animation: none; } }
+
+  /* Điện thoại: chỉ logo chuyển màu, các chữ khác đứng yên cho nhẹ máy */
+  @media (max-width: 520px) {
+    .grad-flow, .name, .card h3, .detail .hero h2, .slide-text .name, .cover-title { animation: none; }
+    .name, .card h3, .detail .hero h2, .slide-text .name, .cover-title { background-image: var(--grad); background-size: 100% 100%; }
+  }
 </style>
 </head>
 <body>
@@ -227,6 +249,8 @@
       <svg class="logo" viewBox="0 0 600 260" role="img" aria-label="Fukushō Cosplay Rental">
         <defs>
           <linearGradient id="lg" x1="0" y1="0" x2="1" y2="0">
+            <animate attributeName="x1" values="-1;0;-1" dur="8s" repeatCount="indefinite"/>
+            <animate attributeName="x2" values="0;1;0" dur="8s" repeatCount="indefinite"/>
             <stop offset="0" stop-color="#ff4fa3"/>
             <stop offset="1" stop-color="#ffb347"/>
           </linearGradient>
