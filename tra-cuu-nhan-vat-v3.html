@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fukushō Cosplay Rental – Tra cứu nhân vật</title>
+<style>
+  :root {
+    --bg: #000000;
+    --panel: #0d0d0d;
+    --pink: #ff4fa3;
+    --peach: #ff9a62;
+    --orange: #ffb347;
+    --text: #ffffff;
+    --muted: #9b9b9b;
+    --grad: linear-gradient(90deg, #ff4fa3, #ffb347);
+    --line: #2a2a2a;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); }
+  body {
+    font-family: "Noto Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 28px 18px 48px; }
+
+  /* Brand header (mirrors the poster top) */
+  .brand { text-align: center; }
+  .brand .jp {
+    font-size: clamp(2rem, 6vw, 2.8rem);
+    font-weight: 700;
+    background: var(--grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin: 0;
+  }
+  .brand .sub {
+    font-size: clamp(1rem, 3vw, 1.2rem);
+    font-weight: 600;
+    color: var(--peach);
+    margin: 4px 0 0;
+  }
+
+  /* Search */
+  .search {
+    margin: 22px auto 6px;
+    max-width: 520px;
+    position: relative;
+  }
+  .search input {
+    width: 100%;
+    background: var(--panel);
+    border: 2px solid var(--pink);
+    border-radius: 999px;
+    color: var(--text);
+    font: inherit;
+    font-size: 1rem;
+    padding: 12px 44px 12px 20px;
+    outline: none;
+  }
+  .search input::placeholder { color: var(--muted); }
+  .search input:focus { box-shadow: 0 0 0 4px rgba(255, 79, 163, .25); }
+  .search .clear {
+    position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+    background: none; border: none; color: var(--pink);
+    font-size: 1.4rem; cursor: pointer; display: none; padding: 4px 10px;
+  }
+  .search.has-text .clear { display: block; }
+
+  /* Filter chips */
+  .chips { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin: 14px 0 6px; }
+  .chip {
+    background: transparent;
+    border: 1.5px solid var(--line);
+    color: var(--muted);
+    border-radius: 999px;
+    padding: 7px 14px;
+    font: inherit;
+    font-size: .85rem;
+    cursor: pointer;
+  }
+  .chip[aria-pressed="true"] {
+    border-color: var(--pink);
+    color: var(--text);
+    background: rgba(255, 79, 163, .12);
+  }
+
+  .count { text-align: center; color: var(--muted); font-size: .9rem; margin: 10px 0 16px; }
+
+  /* Character grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 14px;
+  }
+  .card {
+    background: var(--panel);
+    border: 1.5px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+    padding: 0;
+    cursor: pointer;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    transition: border-color .15s, transform .15s;
+  }
+  .card:hover, .card:focus-visible { border-color: var(--pink); transform: translateY(-2px); outline: none; }
+  .card img, .card .ph {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    display: block;
+    background: #1a1a1a;
+  }
+  .card .ph { display: grid; place-items: center; color: var(--pink); font-size: 2rem; font-weight: 700; }
+  .card .meta { padding: 10px 12px 12px; }
+  .card h3 {
+    margin: 0;
+    font-size: 1rem;
+    background: var(--grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .card .origin { color: var(--muted); font-size: .8rem; margin: 2px 0 0; }
+
+  .empty { text-align: center; color: var(--muted); padding: 40px 0; }
+
+  /* Detail (poster layout) */
+  .detail { display: none; }
+  .detail.open { display: block; }
+  .back {
+    background: none; border: none; color: var(--peach); font: inherit;
+    cursor: pointer; padding: 0; margin-bottom: 10px; font-size: .95rem;
+  }
+  .detail .title {
+    text-align: center;
+    margin: 6px 0 18px;
+  }
+  .detail .title .jp {
+    font-size: 1.6rem; font-weight: 700; color: var(--orange); margin: 0;
+  }
+  .detail .title h2 {
+    margin: 8px 0 0;
+    font-size: clamp(2rem, 7vw, 3rem);
+    font-weight: 800;
+    background: var(--grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    line-height: 1.1;
+  }
+  .photos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 0 auto;
+  }
+  .photos img {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    border-radius: 6px;
+    display: block;
+    background: #1a1a1a;
+  }
+  .photos .ph {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    border-radius: 6px;
+    background: #1a1a1a;
+    display: grid;
+    place-items: center;
+    color: var(--pink);
+    font-size: .9rem;
+  }
+
+  .info { text-align: center; margin-top: 22px; display: grid; gap: 6px; }
+  .info .line { font-weight: 700; font-size: clamp(1rem, 3.4vw, 1.25rem); }
+  .info .line.pink { color: var(--pink); }
+  .info .line.peach { color: var(--peach); }
+  .info .line.orange { color: var(--orange); }
+  .info .line .muted-tag { color: var(--muted); font-weight: 500; font-size: .9em; }
+
+  .stock { margin-top: 18px; text-align: center; font-size: .9rem; }
+  .stock.in { color: #6fe3a5; }
+  .stock.low { color: var(--orange); }
+  .stock.out { color: #ff6b6b; }
+  .desc { text-align: center; color: #cfcfcf; margin: 16px auto 0; max-width: 520px; }
+
+  footer { text-align: center; color: var(--muted); font-size: .8rem; margin-top: 36px; }
+
+  @media (max-width: 420px) {
+    .wrap { padding: 20px 14px 40px; }
+    .photos { gap: 10px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- Trang danh sách -->
+  <div id="listView">
+    <header class="brand">
+      <p class="jp">福翔</p>
+      <p class="sub">Fukushō Cosplay Rental</p>
+    </header>
+
+    <div class="search" id="searchBox">
+      <input id="search" type="search" placeholder="Tìm tên nhân vật..." autocomplete="off" aria-label="Tìm nhân vật">
+      <button class="clear" id="clear" aria-label="Xóa">×</button>
+    </div>
+
+    <div class="chips" role="group" aria-label="Lọc">
+      <button class="chip" data-filter="all" aria-pressed="true">Tất cả</button>
+      <button class="chip" data-filter="in" aria-pressed="false">Có sẵn</button>
+      <button class="chip" data-filter="out" aria-pressed="false">Hết hàng</button>
+    </div>
+
+    <div class="count" id="count"></div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden>Không tìm thấy nhân vật phù hợp.</div>
+  </div>
+
+  <!-- Trang chi tiết: bố cục giống poster mẫu -->
+  <div id="detailView" class="detail">
+    <button class="back" id="back">← Quay lại danh sách</button>
+    <div class="title">
+      <p class="jp" id="dJp"></p>
+      <h2 id="dName"></h2>
+    </div>
+    <div class="photos" id="dPhotos"></div>
+    <div class="info" id="dInfo"></div>
+    <p class="desc" id="dDesc"></p>
+    <p class="stock" id="dStock"></p>
+  </div>
+
+  <footer>Fukushō Cosplay Rental · Liên hệ shop để đặt lịch</footer>
+</div>
+
+<script>
+  // ====== DỮ LIỆU: chỉnh sửa ở đây ======
+  // images: 2 đường dẫn ảnh (đặt ảnh cùng thư mục với file HTML)
+  // lines: các dòng giá. color: "pink" | "peach" | "orange"
+  // stock: số lượng còn lại (0 = hết hàng)
+  const CHARACTERS = [
+    {
+      id: "varesa",
+      name: "VARESA",
+      jp: "福翔",
+      origin: "Tên tác phẩm",
+      description: "",
+      images: ["varesa-1.jpg", "varesa-2.jpg"],
+      stock: 1,
+      lines: [
+        { text: "SIZE: M", color: "pink" },
+        { text: "BRAND : Eryuejing", color: "pink" },
+        { text: "TEST : 200K /1 DAY", color: "peach" },
+        { text: "FESTIVAL/ SHOOTING : 350K /1 DAY", color: "peach" },
+        { text: "+ GIÀY : 70K ( Size 38 -> 40 )", color: "orange" },
+        { text: "PHÍ GIẶT DƯỠNG : +50K", color: "orange" }
+      ]
+    },
+    {
+      id: "nhan-vat-2",
+      name: "NHÂN VẬT MẪU",
+      jp: "福翔",
+      origin: "Tên tác phẩm",
+      description: "",
+      images: [],
+      stock: 3,
+      lines: [
+        { text: "SIZE: S - M", color: "pink" },
+        { text: "TEST : 200K /1 DAY", color: "peach" },
+        { text: "FESTIVAL/ SHOOTING : 350K /1 DAY", color: "orange" }
+      ]
+    }
+  ];
+
+  // ====== LOGIC ======
+  const $ = (id) => document.getElementById(id);
+  const norm = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  let filter = "all";
+
+  function stockState(n) {
+    if (n <= 0) return { cls: "out", text: "Hết hàng" };
+    if (n <= 2) return { cls: "low", text: `Chỉ còn ${n} bộ – đặt sớm nhé` };
+    return { cls: "in", text: `Còn ${n} bộ sẵn sàng cho thuê` };
+  }
+
+  function visible() {
+    const q = norm($("search").value.trim());
+    return CHARACTERS.filter(c => {
+      if (filter === "in" && c.stock <= 0) return false;
+      if (filter === "out" && c.stock > 0) return false;
+      return !q || norm(c.name).includes(q) || norm(c.origin).includes(q);
+    });
+  }
+
+  function renderGrid() {
+    const list = visible();
+    const grid = $("grid");
+    grid.innerHTML = "";
+    $("empty").hidden = list.length > 0;
+    $("count").textContent = list.length ? `${list.length} nhân vật` : "";
+
+    list.forEach(c => {
+      const btn = document.createElement("button");
+      btn.className = "card";
+      btn.type = "button";
+
+      const src = c.images[0];
+      let media;
+      if (src) {
+        media = document.createElement("img");
+        media.src = src;
+        media.alt = c.name;
+        media.loading = "lazy";
+      } else {
+        media = document.createElement("div");
+        media.className = "ph";
+        media.textContent = c.name.charAt(0);
+      }
+
+      const meta = document.createElement("div");
+      meta.className = "meta";
+      const h3 = document.createElement("h3");
+      h3.textContent = c.name;
+      const o = document.createElement("p");
+      o.className = "origin";
+      o.textContent = c.origin;
+      meta.append(h3, o);
+
+      btn.append(media, meta);
+      btn.addEventListener("click", () => openDetail(c.id));
+      grid.appendChild(btn);
+    });
+  }
+
+  function openDetail(id, push = true) {
+    const c = CHARACTERS.find(x => x.id === id);
+    if (!c) return;
+
+    $("dJp").textContent = c.jp || "";
+    $("dName").textContent = c.name;
+
+    const photos = $("dPhotos");
+    photos.innerHTML = "";
+    const imgs = c.images.length ? c.images : ["", ""];
+    imgs.slice(0, 2).forEach((src, i) => {
+      if (src) {
+        const img = document.createElement("img");
+        img.src = src;
+        img.alt = `${c.name} ảnh ${i + 1}`;
+        photos.appendChild(img);
+      } else {
+        const ph = document.createElement("div");
+        ph.className = "ph";
+        ph.textContent = "Ảnh " + (i + 1);
+        photos.appendChild(ph);
+      }
+    });
+
+    const info = $("dInfo");
+    info.innerHTML = "";
+    c.lines.forEach(l => {
+      const d = document.createElement("div");
+      d.className = "line " + (l.color || "pink");
+      d.textContent = l.text;
+      info.appendChild(d);
+    });
+
+    $("dDesc").textContent = c.description || "";
+    const s = stockState(c.stock);
+    const st = $("dStock");
+    st.className = "stock " + s.cls;
+    st.textContent = s.text;
+
+    $("listView").style.display = "none";
+    $("detailView").classList.add("open");
+    window.scrollTo(0, 0);
+    if (push) history.replaceState(null, "", "#" + id);
+  }
+
+  function showList() {
+    $("detailView").classList.remove("open");
+    $("listView").style.display = "";
+    history.replaceState(null, "", location.pathname + location.search);
+  }
+
+  $("search").addEventListener("input", () => {
+    $("searchBox").classList.toggle("has-text", $("search").value.length > 0);
+    renderGrid();
+  });
+  $("clear").addEventListener("click", () => {
+    $("search").value = "";
+    $("searchBox").classList.remove("has-text");
+    renderGrid();
+    $("search").focus();
+  });
+  document.querySelectorAll(".chip").forEach(b => {
+    b.addEventListener("click", () => {
+      filter = b.dataset.filter;
+      document.querySelectorAll(".chip").forEach(x =>
+        x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+      renderGrid();
+    });
+  });
+  $("back").addEventListener("click", showList);
+
+  window.addEventListener("load", () => {
+    renderGrid();
+    const h = location.hash.slice(1);
+    if (h && CHARACTERS.some(c => c.id === h)) openDetail(h, false);
+  });
+</script>
+</body>
+</html>
