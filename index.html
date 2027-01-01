@@ -288,8 +288,7 @@
   function stockState(n) {
     if (n <= 0) return { cls: "out", text: "Hết hàng" };
    
-    return { cls: "in", text: `Còn ${n} bộ sẵn sàng cho thuê` };
-  }
+  
 
   function visible() {
     const q = norm($("search").value.trim());
