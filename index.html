@@ -287,7 +287,7 @@
 
   function stockState(n) {
     if (n <= 0) return { cls: "out", text: "Hết hàng" };
-    if (n <= 2) return { cls: "low", text: `Vẫn còn slot ${n} bộ – đặt sớm nhé` };
+   
     return { cls: "in", text: `Còn ${n} bộ sẵn sàng cho thuê` };
   }
 
