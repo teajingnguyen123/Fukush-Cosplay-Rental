@@ -377,7 +377,7 @@
     const s = stockState(c.stock);
     const st = $("dStock");
     st.className = "stock " + s.cls;
-    st.textContent = s.text;
+    st.textContent = "";
 
     $("listView").style.display = "none";
     $("detailView").classList.add("open");
