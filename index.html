@@ -247,6 +247,13 @@
   }
   .topic[aria-pressed="true"] { border-color: var(--pink); color: var(--text); background: rgba(255,79,163,.12); }
   .topic:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
+
+  /* Tiêu điểm: ảnh đầy đủ, không cắt nhân vật */
+  .slide img.fg {
+    position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+    height: 100%; width: auto; max-width: 100%; object-fit: contain; z-index: 0;
+    border-radius: 6px;
+  }
 </style>
 </head>
 <body>
@@ -433,7 +440,6 @@
       name: "NINGGUANG",
       jp: "福翔",
       origin: "Genshin Impact",
-      focus: "6%",
       description: "",
       images: ["ningguang-1.jpg", "ningguang-2.jpg"],
       stock: 2,
@@ -640,11 +646,23 @@
       slide.className = "slide";
       slide.dataset.index = i;
 
+      let fg = null;
       const bg = document.createElement("div");
       bg.className = "bg" + (c.images[0] ? "" : " none");
-      if (c.images[0]) bg.style.backgroundImage = `url("${c.images[0]}")`;
-      else bg.textContent = c.name.charAt(0);
-      bg.style.backgroundPosition = "center " + (c.focus || "25%");
+      if (c.images[0]) {
+        // Nền: chính ảnh đó, phóng to và làm mờ để lấp khung
+        bg.style.backgroundImage = `url("${c.images[0]}")`;
+        bg.style.backgroundSize = "cover";
+        bg.style.backgroundPosition = "center";
+        bg.style.filter = "blur(22px) brightness(.5)";
+        // Tiền: ảnh đầy đủ, không bị cắt, đặt ở giữa
+        fg = document.createElement("img");
+        fg.className = "fg";
+        fg.src = c.images[0];
+        fg.alt = c.name;
+      } else {
+        bg.textContent = c.name.charAt(0);
+      }
 
       const text = document.createElement("div");
       text.className = "slide-text";
@@ -665,7 +683,7 @@
       btn.addEventListener("click", () => openDetail(c.id));
       text.append(tag, name, sub, btn);
 
-      slide.append(bg, text);
+      slide.append(bg, ...(fg ? [fg] : []), text);
       track.appendChild(slide);
 
       const dot = document.createElement("button");
