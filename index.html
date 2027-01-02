@@ -238,6 +238,15 @@
     .grad-flow, .name, .card h3, .detail .hero h2, .slide-text .name, .cover-title { animation: none; }
     .name, .card h3, .detail .hero h2, .slide-text .name, .cover-title { background-image: var(--grad); background-size: 100% 100%; }
   }
+
+  /* Mục lục theo tác phẩm */
+  .topics { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin: 14px 0 4px; }
+  .topic {
+    background: transparent; border: 1.5px solid var(--line); color: var(--muted);
+    border-radius: 999px; padding: 8px 14px; min-height: 44px; font: inherit; font-size: .88rem; cursor: pointer;
+  }
+  .topic[aria-pressed="true"] { border-color: var(--pink); color: var(--text); background: rgba(255,79,163,.12); }
+  .topic:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
 </style>
 </head>
 <body>
@@ -277,10 +286,10 @@
       <div class="filters" role="group" aria-label="Lọc theo tình trạng">
         <button class="chip" data-filter="all" aria-pressed="true">Tất cả</button>
         <button class="chip" data-filter="in" aria-pressed="false">Có sẵn</button>
-        <button class="chip" data-filter="out" aria-pressed="false">Hết hàng</button>
-      </div>
+        </div>
     </div>
 
+    <div class="topics" id="topics" role="group" aria-label="Chọn tác phẩm"></div>
     <div class="count" id="count" aria-live="polite"></div>
     <div class="grid" id="grid"></div>
     <div class="empty" id="empty" hidden>Không tìm thấy nhân vật phù hợp.</div>
@@ -382,6 +391,24 @@
         { text: "PHÍ GIẶT DƯỠNG : +50K", color: "orange" }
       ]
     }
+,
+    {
+      id: "hyacine",
+      name: "HYACINE",
+      jp: "福翔",
+      origin: "Honkai: Star Rail",
+      description: "",
+      images: ["hyacine-1.jpg", "hyacine-2.jpg"],
+      stock: 2,
+      lines: [
+        { text: "SIZE: M", color: "pink" },
+        { text: "TEST : 200K /1 DAY", color: "pink" },
+        { text: "BRAND : 1/3 DELUSION", color: "peach" },
+        { text: "FESTIVAL/ SHOOTING : 400K /1 DAY", color: "peach" },
+        { text: "+ GIÀY : 70K ( Size 38 -> 42)", color: "orange" },
+        { text: "PHÍ GIẶT DƯỠNG : +50K", color: "orange" }
+      ]
+    }
   ];
 
   // ====== LOGIC ======
@@ -394,12 +421,44 @@
     return { cls: "in", text: "" };
   }
 
+  let topic = "all";
+
+  function topicList() {
+    const seen = new Map();
+    CHARACTERS.forEach(c => {
+      const t = (c.origin || "").trim();
+      if (t && !seen.has(norm(t))) seen.set(norm(t), t);
+    });
+    return [...seen.values()];
+  }
+
+  function renderTopics() {
+    const bar = $("topics");
+    bar.innerHTML = "";
+    const list = topicList();
+    if (list.length === 0) { bar.hidden = true; return; }
+    bar.hidden = false;
+    [["all", "Tất cả"], ...list.map(t => [norm(t), t])].forEach(([key, label]) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "topic";
+      b.textContent = label;
+      b.setAttribute("aria-pressed", topic === key ? "true" : "false");
+      b.addEventListener("click", () => {
+        topic = key;
+        renderTopics();
+        renderGrid();
+      });
+      bar.appendChild(b);
+    });
+  }
+
   function visible() {
     const q = norm($("search").value.trim());
     return CHARACTERS.filter(c => {
       if (filter === "in" && c.stock <= 0) return false;
-      if (filter === "out" && c.stock > 0) return false;
-      return !q || norm(c.name).includes(q) || norm(c.origin).includes(q);
+      if (topic !== "all" && norm((c.origin || "").trim()) !== topic) return false;
+      return !q || norm(c.name).includes(q) || norm(c.origin || "").includes(q);
     });
   }
 
@@ -521,13 +580,24 @@
   let slideTimer = null;
   let paused = false;
 
+  // Chọn ngẫu nhiên tối đa 5 sản phẩm, mỗi lần tải trang một bộ khác nhau
+  const FEATURED_MAX = 5;
+  function pickFeatured() {
+    const pool = CHARACTERS.slice();
+    for (let i = pool.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [pool[i], pool[j]] = [pool[j], pool[i]];
+    }
+    return pool.slice(0, Math.min(FEATURED_MAX, pool.length));
+  }
+
   function buildSlides() {
     const track = $("coverTrack");
     const dots = $("dots");
     track.innerHTML = "";
     dots.innerHTML = "";
 
-    CHARACTERS.forEach((c, i) => {
+    pickFeatured().forEach((c, i) => {
       const slide = document.createElement("div");
       slide.className = "slide";
       slide.dataset.index = i;
@@ -591,6 +661,7 @@
   cover.addEventListener("focusout", () => { paused = false; restartTimer(); });
 
   window.addEventListener("load", () => {
+    renderTopics();
     buildSlides();
     showSlide(0);
     restartTimer();
