@@ -80,7 +80,7 @@
   }
   .slide.active { opacity: 1; pointer-events: auto; }
   .slide .bg {
-    position: absolute; inset: 0; background-size: cover; background-position: center 6%;
+    position: absolute; inset: 0; background-size: cover; background-position: center 25%;
     transform: scale(1.04); transition: transform 6s ease;
   }
   .slide.active .bg { transform: scale(1); }
@@ -433,6 +433,7 @@
       name: "NINGGUANG",
       jp: "福翔",
       origin: "Genshin Impact",
+      focus: "6%",
       description: "",
       images: ["ningguang-1.jpg", "ningguang-2.jpg"],
       stock: 2,
@@ -643,6 +644,7 @@
       bg.className = "bg" + (c.images[0] ? "" : " none");
       if (c.images[0]) bg.style.backgroundImage = `url("${c.images[0]}")`;
       else bg.textContent = c.name.charAt(0);
+      bg.style.backgroundPosition = "center " + (c.focus || "25%");
 
       const text = document.createElement("div");
       text.className = "slide-text";
